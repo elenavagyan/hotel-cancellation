@@ -1,6 +1,4 @@
 """Признаки, общие для обучения и API."""
-from datetime import date
-
 import pandas as pd
 
 from src.config import CATEGORICAL_FEATURES, FEATURES
@@ -27,7 +25,3 @@ def categorical_options(df: pd.DataFrame) -> dict:
     for c in CATEGORICAL_FEATURES:
         opts[c] = df[c].value_counts().index.tolist()  # самые частые сверху
     return opts
-
-
-def lead_time_from_dates(booking: date, arrival: date) -> int:
-    return max((arrival - booking).days, 0)

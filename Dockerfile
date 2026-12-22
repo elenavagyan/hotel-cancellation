@@ -1,5 +1,4 @@
-# FastAPI (8000) и Streamlit (8501)
-# по умолчанию запускается API, Streamlit — через docker-compose
+# сайт на FastAPI, порт 8000
 FROM python:3.11-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -22,7 +21,7 @@ COPY reports/figures/ reports/figures/
 RUN useradd --create-home appuser
 USER appuser
 
-EXPOSE 8000 8501
+EXPOSE 8000
 
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3)" || exit 1

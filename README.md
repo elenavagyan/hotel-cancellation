@@ -23,9 +23,7 @@ hotel-cancellation/
 │   ├── raw/            # исходные данные, не редактируются
 │   └── processed/
 ├── notebooks/
-│   ├── 01_eda.ipynb
-│   ├── 02_training.ipynb
-│   └── 03_evaluation.ipynb
+│   └── 01_eda.ipynb    # анализ данных
 ├── src/
 │   ├── collect.py      # скачивание данных
 │   ├── preprocess.py   # очистка
@@ -34,8 +32,7 @@ hotel-cancellation/
 ├── models/
 │   └── model.joblib
 ├── app/
-│   ├── api.py          # FastAPI
-│   └── ui.py           # Streamlit
+│   └── api.py          # сайт на FastAPI
 ├── deploy/             # деплой на AWS
 ├── tests/
 └── reports/
@@ -55,10 +52,9 @@ pip install -r requirements-dev.txt
 
 ```bash
 uvicorn app.api:app --port 8000
-streamlit run app/ui.py
 ```
 
-Сайт откроется на http://localhost:8000, Streamlit на http://localhost:8501.
+Сайт откроется на http://localhost:8000.
 
 Пересобрать всё заново (около 10 минут):
 
@@ -123,7 +119,7 @@ F1 в таблице при пороге 0.5. Отмен меньше, чем о
 
 Больше всего на прогноз влияют сегмент рынка, страна, срок до заезда, парковка и цена.
 
-**Сайт.** FastAPI отдаёт страницу с формой и API (`/predict`, документация на `/docs`). Есть ещё интерфейс на Streamlit. Всё упаковано в Docker.
+**Сайт.** FastAPI отдаёт страницу с формой и API (`/predict`, документация на `/docs`). Всё упаковано в Docker.
 
 ## Пример запроса
 

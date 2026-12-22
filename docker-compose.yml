@@ -1,24 +1,9 @@
 # docker compose up -d --build
 # сайт: http://localhost:8000
-# streamlit: http://localhost:8501
 services:
   api:
     build: .
     image: hotel-cancellation:latest
     ports:
       - "8000:8000"
-    restart: unless-stopped
-
-  ui:
-    image: hotel-cancellation:latest
-    depends_on:
-      api:
-        condition: service_healthy
-    command: ["streamlit", "run", "app/ui.py", "--server.port=8501", "--server.address=0.0.0.0", "--server.headless=true"]
-    environment:
-      - API_URL=http://api:8000
-    ports:
-      - "8501:8501"
-    healthcheck:
-      disable: true
     restart: unless-stopped

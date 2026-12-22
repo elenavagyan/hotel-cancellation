@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Запускать на сервере из папки проекта:
 #   bash deploy/ec2_setup.sh
-# Ставит Docker и запускает API (порт 80) и Streamlit (8501)
+# Ставит Docker и запускает сайт (порт 80)
 set -euo pipefail
 
 if ! command -v docker >/dev/null 2>&1; then
@@ -18,7 +18,7 @@ if [ ! -f /swapfile ]; then
   echo '/swapfile none swap sw 0 0' | sudo tee -a /etc/fstab
 fi
 
-echo "Запускаю контейнеры"
+echo "Запускаю сайт"
 sudo docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
 
 IP=$(curl -s --max-time 3 http://checkip.amazonaws.com || echo "<IP-сервера>")
@@ -26,4 +26,3 @@ echo
 echo "Готово!"
 echo "  Сайт:       http://$IP/"
 echo "  API docs:   http://$IP/docs"
-echo "  Streamlit:  http://$IP:8501"
