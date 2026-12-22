@@ -1,0 +1,2 @@
+# ноутбук с анализом не учитываем в статистике языков GitHub
+*.ipynb linguist-documentation
