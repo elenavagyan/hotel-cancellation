@@ -1,4 +1,4 @@
-# для приложения и Docker
+# app and Docker
 numpy==2.4.6
 pandas==3.1.1
 scikit-learn==1.9.1

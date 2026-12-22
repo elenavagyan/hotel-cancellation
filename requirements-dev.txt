@@ -1,4 +1,4 @@
-# для ноутбуков, графиков и тестов
+# notebooks, charts and tests
 -r requirements.txt
 matplotlib==3.11.2
 seaborn==0.13.2

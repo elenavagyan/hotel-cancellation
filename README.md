@@ -42,6 +42,8 @@ hotel-cancellation/
 
 ## Запуск
 
+Нужен Python 3.11–3.14.
+
 ```bash
 python -m venv .venv
 .venv\Scripts\activate
