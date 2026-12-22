@@ -1,6 +1,6 @@
 """Весь пайплайн одной командой: python run_pipeline.py
 
-Флаги: --fast (без подбора параметров), --notebooks, --report
+Флаги: --fast (без подбора параметров), --notebooks
 """
 import subprocess
 import sys
@@ -24,8 +24,6 @@ def main():
     if "--notebooks" in sys.argv:
         for nb in sorted((ROOT / "notebooks").glob("*.ipynb")):
             run("-m", "jupyter", "nbconvert", "--to", "notebook", "--execute", "--inplace", str(nb))
-    if "--report" in sys.argv:
-        run("-m", "src.report")
     print(f"\nГотово за {time.perf_counter() - t0:.0f} с")
 
 

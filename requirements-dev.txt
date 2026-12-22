@@ -1,10 +1,9 @@
-# для ноутбуков, отчётов и тестов
+# для ноутбуков, графиков и тестов
 -r requirements.txt
 matplotlib==3.11.2
 seaborn==0.13.2
 jupyter
 nbconvert==7.17.2
 ipykernel==7.4.0
-reportlab==5.1.0
 pytest==9.2.0
 httpx==0.28.1

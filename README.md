@@ -30,8 +30,7 @@ hotel-cancellation/
 │   ├── collect.py      # скачивание данных
 │   ├── preprocess.py   # очистка
 │   ├── train.py        # обучение
-│   ├── evaluate.py     # оценка
-│   └── report.py       # генерация pdf
+│   └── evaluate.py     # оценка
 ├── models/
 │   └── model.joblib
 ├── app/
@@ -40,8 +39,7 @@ hotel-cancellation/
 ├── deploy/             # деплой на AWS
 ├── tests/
 └── reports/
-    ├── report.pdf
-    ├── slides.pdf
+    ├── figures/        # графики
     └── presentation.pptx
 ```
 
