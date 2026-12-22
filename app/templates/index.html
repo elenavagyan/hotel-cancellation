@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Отмена брони</title>
+<style>
+  :root {
+    --bg: #f4f3f0; --surface: #fcfcfb; --border: #e4e3df;
+    --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
+    --accent: #2a78d6; --accent-ink: #fff; --error: #c62f2e;
+    --low: #1baf7a; --mid: #eda100; --high: #e34948;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111110; --surface: #1a1a19; --border: #2e2e2c; --text: #f0efec; --text-2: #c3c2b7;
+      --muted: #8f8e86; --accent: #3987e5; --error: #e66767; --low: #199e70; --mid: #c98500; --high: #e66767; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1000px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 26px; margin: 0 0 4px; }
+  header p { margin: 0 0 24px; color: var(--text-2); }
+  .grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 20px; align-items: start; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; }
+  .fields { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 14px; }
+  @media (max-width: 560px) { .fields { grid-template-columns: 1fr 1fr; } }
+  label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color: var(--text-2); font-weight: 500; }
+  label.check { flex-direction: row; align-items: center; gap: 8px; }
+  input, select { font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 10px; width: 100%; min-width: 0; }
+  input[type=checkbox] { width: 18px; height: 18px; }
+  input:focus, select:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 18px 0 10px; }
+  h2:first-child { margin-top: 0; }
+  details { margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px; }
+  summary { cursor: pointer; color: var(--text-2); font-weight: 500; font-size: 14px; margin-bottom: 12px; }
+  button { margin-top: 20px; width: 100%; font: inherit; font-weight: 600; padding: 12px; border: 0;
+    border-radius: 8px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button:disabled { opacity: .6; }
+  .prob { font-size: 44px; font-weight: 700; margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+  .muted { color: var(--muted); }
+  .meter { height: 10px; background: var(--bg); border-radius: 5px; margin: 12px 0; overflow: hidden; }
+  .meter div { height: 100%; width: 0; border-radius: 5px; transition: width .3s; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; color: #fff; }
+  .verdict { margin: 10px 0 0; font-weight: 600; }
+  .about { margin-top: 20px; font-size: 13px; color: var(--text-2); }
+  .about dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; }
+  .about dt { color: var(--muted); }
+  .about dd { margin: 0; color: var(--text); font-variant-numeric: tabular-nums; }
+  .error { color: var(--error); }
+  footer { margin-top: 28px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Отменят ли бронь?</h1>
+    <p>Модель оценивает вероятность отмены бронирования отеля</p>
+  </header>
+
+  <div class="grid">
+    <form class="card" id="form" autocomplete="off">
+      <h2>Бронь</h2>
+      <div class="fields">
+        <label>Отель <select name="hotel"></select></label>
+        <label>Дата заезда <input name="arrival_date" type="date" required></label>
+        <label>Дней до заезда <input name="lead_time" type="number" min="0" max="800" value="60" required></label>
+        <label>Ночей в будни <input name="week_nights" type="number" min="0" max="50" value="3"></label>
+        <label>Ночей в выходные <input name="weekend_nights" type="number" min="0" max="20" value="1"></label>
+        <label>Цена за ночь, € <input name="adr" type="number" min="0" max="1000" step="1" value="100" required></label>
+        <label>Взрослых <input name="adults" type="number" min="0" max="10" value="2"></label>
+        <label>Детей <input name="children" type="number" min="0" max="10" value="0"></label>
+        <label>Питание <select name="meal"></select></label>
+      </div>
+
+      <h2>Клиент</h2>
+      <div class="fields">
+        <label>Страна <select name="country"></select></label>
+        <label>Откуда бронь <select name="market_segment"></select></label>
+        <label>Депозит <select name="deposit_type"></select></label>
+        <label>Тип клиента <select name="customer_type"></select></label>
+        <label>Особых пожеланий <input name="special_requests" type="number" min="0" max="5" value="0"></label>
+        <label>Прошлых отмен <input name="previous_cancellations" type="number" min="0" max="50" value="0"></label>
+      </div>
+
+      <details>
+        <summary>Дополнительно</summary>
+        <div class="fields">
+          <label>Канал продаж <select name="distribution_channel"></select></label>
+          <label>Тип номера <select name="reserved_room_type"></select></label>
+          <label>Младенцев <input name="babies" type="number" min="0" max="10" value="0"></label>
+          <label>Мест на парковке <input name="parking_spaces" type="number" min="0" max="8" value="0"></label>
+          <label>Прошлых броней без отмены <input name="previous_bookings_not_canceled" type="number" min="0" max="100" value="0"></label>
+          <span></span>
+          <label class="check"><input name="has_agent" type="checkbox" checked> Через агента</label>
+          <label class="check"><input name="has_company" type="checkbox"> От компании</label>
+          <label class="check"><input name="is_repeated_guest" type="checkbox"> Постоянный гость</label>
+        </div>
+      </details>
+
+      <button type="submit" id="submit">Рассчитать</button>
+    </form>
+
+    <section>
+      <div class="card" aria-live="polite">
+        <span class="muted">Вероятность отмены</span>
+        <p class="prob muted" id="prob">—</p>
+        <div class="meter"><div id="bar"></div></div>
+        <span id="badge"></span>
+        <p class="verdict" id="verdict"></p>
+      </div>
+      <div class="card about">
+        <strong style="color:var(--text)">Модель</strong>
+        <dl id="about"></dl>
+      </div>
+    </section>
+  </div>
+
+  <footer>API: <a href="/docs">/docs</a></footer>
+</main>
+
+<script>
+const form = document.getElementById("form");
+const $ = (id) => document.getElementById(id);
+const NUMBERS = ["lead_time", "week_nights", "weekend_nights", "adr", "adults", "children", "babies",
+  "special_requests", "previous_cancellations", "parking_spaces", "previous_bookings_not_canceled"];
+const CHECKS = ["has_agent", "has_company", "is_repeated_guest"];
+const DEFAULTS = { hotel: "City Hotel", meal: "BB", country: "PRT", market_segment: "Online TA",
+  deposit_type: "No Deposit", customer_type: "Transient", distribution_channel: "TA/TO", reserved_room_type: "A" };
+const RISK_COLOR = { "низкий": "var(--low)", "средний": "var(--mid)", "высокий": "var(--high)" };
+
+async function init() {
+  const opts = await (await fetch("/options")).json();
+  for (const [field, values] of Object.entries(opts.fields)) {
+    const sel = form.elements[field];
+    if (!sel) continue;
+    sel.innerHTML = values.map(o => `<option value="${o.value}">${o.label}</option>`).join("");
+    if (DEFAULTS[field]) sel.value = DEFAULTS[field];
+  }
+  const d = new Date(); d.setDate(d.getDate() + 60);
+  form.elements.arrival_date.value = d.toISOString().slice(0, 10);
+
+  const m = opts.model_info;
+  $("about").innerHTML = `
+    <dt>Алгоритм</dt><dd>${m.name}</dd>
+    <dt>ROC-AUC</dt><dd>${m.ROC_AUC?.toFixed(3) ?? "—"}</dd>
+    <dt>F1</dt><dd>${m.F1?.toFixed(3) ?? "—"}</dd>
+    <dt>Accuracy</dt><dd>${m.accuracy?.toFixed(3) ?? "—"}</dd>`;
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(form));
+  for (const k of NUMBERS) data[k] = Number(data[k] || 0);
+  for (const k of CHECKS) data[k] = form.elements[k].checked;
+
+  $("submit").disabled = true;
+  try {
+    const res = await fetch("/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+    const body = await res.json();
+    if (!res.ok) throw new Error(Array.isArray(body.detail) ? body.detail.map(d => d.msg).join("; ") : body.detail);
+    const pct = Math.round(body.probability * 100);
+    $("prob").textContent = pct + "%";
+    $("prob").className = "prob";
+    $("bar").style.width = pct + "%";
+    $("bar").style.background = RISK_COLOR[body.risk];
+    $("badge").innerHTML = `<span class="badge" style="background:${RISK_COLOR[body.risk]}">Риск ${body.risk}</span>`;
+    $("verdict").textContent = body.will_cancel ? "Скорее всего отменят" : "Скорее всего приедут";
+  } catch (err) {
+    $("prob").textContent = "Ошибка";
+    $("prob").className = "prob error";
+    $("bar").style.width = 0;
+    $("badge").innerHTML = "";
+    $("verdict").textContent = err.message;
+  } finally {
+    $("submit").disabled = false;
+  }
+});
+
+init();
+</script>
+</body>
+</html>

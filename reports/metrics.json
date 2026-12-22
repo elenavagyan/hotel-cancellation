@@ -1,0 +1,82 @@
+{
+  "accuracy": 0.8176991150442477,
+  "precision": 0.63388573920628,
+  "recall": 0.8081734778982486,
+  "F1": 0.7104973726017353,
+  "ROC_AUC": 0.9000222632383292,
+  "PR_AUC": 0.7850647077605547,
+  "threshold": 0.31816955647309575,
+  "at_0.5": {
+    "accuracy": 0.8424009234320893,
+    "precision": 0.7577371048252912,
+    "recall": 0.6330275229357798,
+    "F1": 0.6897909724325961,
+    "ROC_AUC": 0.9000222632383292
+  },
+  "report": {
+    "не отменена": {
+      "precision": 0.9179450588655013,
+      "recall": 0.8213449670142583,
+      "f1-score": 0.8669624305048577,
+      "support": 9398.0
+    },
+    "отменена": {
+      "precision": 0.63388573920628,
+      "recall": 0.8081734778982486,
+      "f1-score": 0.7104973726017353,
+      "support": 3597.0
+    },
+    "accuracy": 0.8176991150442477,
+    "macro avg": {
+      "precision": 0.7759153990358907,
+      "recall": 0.8147592224562534,
+      "f1-score": 0.7887299015532965,
+      "support": 12995.0
+    },
+    "weighted avg": {
+      "precision": 0.8393177889298169,
+      "recall": 0.8176991150442477,
+      "f1-score": 0.8236530951237472,
+      "support": 12995.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      7719,
+      1679
+    ],
+    [
+      690,
+      2907
+    ]
+  ],
+  "train_ROC_AUC": 0.9377215200119557,
+  "permutation_importance": {
+    "market_segment": 0.1069,
+    "country": 0.1054,
+    "lead_time": 0.0761,
+    "parking_spaces": 0.0756,
+    "adr": 0.0567,
+    "special_requests": 0.0517,
+    "customer_type": 0.035,
+    "arrival_month": 0.0186,
+    "previous_bookings_not_canceled": 0.0133,
+    "hotel": 0.0121,
+    "previous_cancellations": 0.0118,
+    "deposit_type": 0.0071,
+    "meal": 0.007,
+    "has_agent": 0.0053,
+    "reserved_room_type": 0.0048,
+    "week_nights": 0.0043,
+    "adults": 0.0027,
+    "distribution_channel": 0.0025,
+    "arrival_weekday": 0.0013,
+    "has_company": 0.0008,
+    "is_repeated_guest": 0.0007,
+    "weekend_nights": 0.0004,
+    "children": 0.0003,
+    "babies": 0.0002
+  },
+  "model_name": "Gradient Boosting",
+  "n_test": 12995
+}

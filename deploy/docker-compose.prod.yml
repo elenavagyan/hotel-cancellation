@@ -1,0 +1,6 @@
+# На сервере API слушает порт 80
+#   docker compose -f docker-compose.yml -f deploy/docker-compose.prod.yml up -d --build
+services:
+  api:
+    ports: !override
+      - "80:8000"
